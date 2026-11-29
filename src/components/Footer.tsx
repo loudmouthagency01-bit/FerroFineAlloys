@@ -103,6 +103,9 @@ export default function Footer() {
                 <a href={`mailto:${companyData.headquarters.email}`} className="text-sm text-gray-400 font-mono tracking-wide hover:text-blue-400 transition-colors break-words sm:whitespace-nowrap">
                   {companyData.headquarters.email}
                 </a>
+                <a href={`mailto:${companyData.headquarters.secondaryEmail}`} className="text-sm text-gray-400 font-mono tracking-wide hover:text-blue-400 transition-colors break-words sm:whitespace-nowrap">
+                  {companyData.headquarters.secondaryEmail}
+                </a>
               </div>
             </li>
           </ul>

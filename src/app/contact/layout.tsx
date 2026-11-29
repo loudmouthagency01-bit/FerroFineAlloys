@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Global Logistics & Contact",
   description:
-    "Connect with Ferro Fine Alloys in Gandhinagar, Gujarat, India (+91 97129 79835 / +91 63595 86359 | ferrofinealloys@gmail.com). Exporting to USA & North America, Europe, Middle East, and Asia.",
+    "Connect with Ferro Fine Alloys in Gandhinagar, Gujarat, India (+91 97129 79835 / +91 63595 86359 | info@ferrofinealloys.com / ferrofinealloys@gmail.com). Exporting to USA & North America, Europe, Middle East, and Asia.",
   alternates: {
     canonical: "/contact",
   },

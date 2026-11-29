@@ -11,7 +11,9 @@
       used in the Next.js app during build time since @netlify/plugin-nextjs@5 
       no longer scans React components for forms.
     -->
-  <form name="rfq-form" data-netlify="true">
+  <form name="rfq-form" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="rfq-form" />
+    <input type="text" name="bot-field" />
     <input type="text" name="company_name" />
     <input type="text" name="contact_person" />
     <input type="email" name="email" />

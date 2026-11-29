@@ -54,7 +54,7 @@ export const FAQ_ITEMS = [
   {
     question: "How can industrial buyers request a bulk quote (RFQ)?",
     answer:
-      "Buyers can configure a multi-product inquiry directly on the RFQ Basket page with required categories, grades, tonnage, particle sizing, and destination port, or contact our procurement desk via +91 97129 79835, +91 63595 86359, or ferrofinealloys@gmail.com for a response within 24 hours.",
+      "Buyers can configure a multi-product inquiry directly on the RFQ Basket page with required categories, grades, tonnage, particle sizing, and destination port, or contact our procurement desk via +91 97129 79835, +91 63595 86359, info@ferrofinealloys.com, or ferrofinealloys@gmail.com for a response within 24 hours.",
   },
 ];
 
@@ -100,7 +100,7 @@ export function buildOrganizationSchema() {
         "@type": "ContactPoint",
         contactType: "customer service",
         telephone: companyData.headquarters.secondaryPhone,
-        email: companyData.headquarters.email,
+        email: companyData.headquarters.secondaryEmail,
         areaServed: ["IN", "US", "AE", "SA", "DE", "FR", "ES", "GB", "JP", "TH", "MY"],
         availableLanguage: ["English", "Hindi"],
       },

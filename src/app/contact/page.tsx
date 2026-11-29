@@ -58,6 +58,9 @@ export default function ContactPage() {
                   <a href={`mailto:${companyData.headquarters.email}`} className="text-[var(--color-secondary)] font-mono font-bold text-sm md:text-base break-all hover:underline">
                     {companyData.headquarters.email}
                   </a>
+                  <a href={`mailto:${companyData.headquarters.secondaryEmail}`} className="text-[var(--color-secondary)] font-mono font-bold text-sm md:text-base break-all hover:underline">
+                    {companyData.headquarters.secondaryEmail}
+                  </a>
                 </div>
               </div>
             </div>

@@ -1,31 +1,70 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Send, Plus, Trash2, CheckCircle2 } from "lucide-react";
+import { Send, Plus, Trash2, CheckCircle2, AlertCircle, Mail } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import productsData from "@/data/products.json";
+import companyData from "@/data/company.json";
+
+interface BasketItem {
+  categoryId: string;
+  productId: string;
+  quantity: string;
+  sizing: string;
+}
+
+const EMPTY_ITEM: BasketItem = { categoryId: "", productId: "", quantity: "", sizing: "" };
+const STORAGE_KEY = "rfq_basket";
 
 export default function RFQPage() {
-  const [basket, setBasket] = useState([{ categoryId: "", productId: "", quantity: "", sizing: "" }]);
+  const [basket, setBasket] = useState<BasketItem[]>([EMPTY_ITEM]);
+  const [hasLoadedBasket, setHasLoadedBasket] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const { t } = useLanguage();
 
   useEffect(() => {
-    // Run only on client side after mount to avoid hydration mismatch
-    const searchParams = new URLSearchParams(window.location.search);
-    const catId = searchParams.get("category");
-    const prodId = searchParams.get("product");
-    
-    if (catId || prodId) {
-      setBasket([{ 
-        categoryId: catId || "", 
-        productId: prodId || "", 
-        quantity: "", 
-        sizing: "" 
-      }]);
+    let saved: BasketItem[] = [];
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) saved = parsed;
+      }
+    } catch {
+      saved = [];
     }
+
+    const searchParams = new URLSearchParams(window.location.search);
+    const catId = searchParams.get("category") || "";
+    const prodId = searchParams.get("product") || "";
+
+    let nextBasket = saved.filter((item) => item.categoryId || item.productId || item.quantity || item.sizing);
+    if (catId || prodId) {
+      const exists = nextBasket.some(
+        (item) => item.categoryId === catId && item.productId === prodId
+      );
+      if (!exists) {
+        nextBasket = [...nextBasket, { categoryId: catId, productId: prodId, quantity: "", sizing: "" }];
+      }
+    }
+
+    if (nextBasket.length > 0) {
+      setBasket(nextBasket);
+    }
+    setHasLoadedBasket(true);
   }, []);
+
+  useEffect(() => {
+    if (!hasLoadedBasket) return;
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(basket));
+    } catch {
+      // Ignore storage quota / private mode errors
+    }
+  }, [basket, hasLoadedBasket]);
 
   const serializeBasket = () => {
     return basket.map((item, index) => {
@@ -38,20 +77,57 @@ export default function RFQPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+    setErrorMsg(null);
+    setFallbackMailto(null);
+
     const formData = new FormData(e.currentTarget);
-    formData.append("basket_details", serializeBasket());
+    const serialized = serializeBasket();
+    formData.set("form-name", "rfq-form");
+    formData.set("basket_details", serialized);
+
+    const encoded = new URLSearchParams();
+    formData.forEach((value, key) => {
+      encoded.append(key, typeof value === "string" ? value : value.name);
+    });
 
     try {
-      await fetch("/", {
+      const response = await fetch("/netlify-forms.html", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData as any).toString(),
+        body: encoded.toString(),
       });
+      if (!response.ok) {
+        throw new Error(`Form endpoint returned HTTP ${response.status}`);
+      }
+      try {
+        sessionStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // Ignore storage errors
+      }
       setIsSuccess(true);
     } catch (error) {
       console.error(error);
-      alert("There was an error submitting your request. Please try again or contact us directly.");
+      const companyName = String(formData.get("company_name") || "");
+      const contactPerson = String(formData.get("contact_person") || "");
+      const buyerEmail = String(formData.get("email") || "");
+      const phone = String(formData.get("phone") || "");
+      const destination = String(formData.get("destination") || "");
+      const mailBody = [
+        `Company: ${companyName}`,
+        `Contact Person: ${contactPerson}`,
+        `Email: ${buyerEmail}`,
+        `Phone: ${phone}`,
+        `Destination Port / City: ${destination}`,
+        "",
+        "RFQ Basket Items:",
+        serialized,
+      ].join("\n");
+      const subject = encodeURIComponent(`RFQ Inquiry from ${companyName || "Buyer"}`);
+      const body = encodeURIComponent(mailBody);
+      setFallbackMailto(`mailto:${companyData.headquarters.email}?subject=${subject}&body=${body}`);
+      setErrorMsg(
+        `Could not submit automatically right now. You can send this inquiry directly to ${companyData.headquarters.email} using the button below.`
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -64,10 +140,10 @@ export default function RFQPage() {
           <CheckCircle2 className="w-20 h-20 text-green-500 mx-auto mb-6" />
           <h1 className="text-3xl font-bold text-[var(--color-primary)] uppercase tracking-wide mb-4">RFQ Submitted</h1>
           <p className="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-            Thank you for your inquiry. Our procurement team has received your Request for Quote and will be in touch with you within 24 hours.
+            Thank you for your inquiry. Our procurement team ({companyData.headquarters.email}) has received your Request for Quote and will respond within 24 hours.
           </p>
           <button 
-            onClick={() => { setIsSuccess(false); setBasket([{ categoryId: "", productId: "", quantity: "", sizing: "" }]); }}
+            onClick={() => { setIsSuccess(false); setBasket([EMPTY_ITEM]); }}
             className="bg-[var(--color-secondary)] hover:bg-blue-600 text-white font-bold py-3 px-8 transition-colors uppercase tracking-widest text-sm"
           >
             Submit Another RFQ
@@ -81,11 +157,12 @@ export default function RFQPage() {
     <div className="w-full bg-[var(--color-background)] min-h-screen py-12 lg:pt-32">
       <form 
         name="rfq-form" 
-        data-netlify="true" 
+        method="POST"
         onSubmit={handleSubmit}
         className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-12"
       >
         <input type="hidden" name="form-name" value="rfq-form" />
+        <input type="hidden" name="bot-field" value="" />
         
         {/* Left Column: Basket Configuration */}
         <div className="lg:col-span-2">
@@ -244,6 +321,22 @@ export default function RFQPage() {
                 {isSubmitting ? "Submitting..." : t("rfq.submit_rfq")} 
                 {!isSubmitting && <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
               </button>
+              {errorMsg && (
+                <div className="mt-4 p-4 border border-red-400/50 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 text-xs space-y-3">
+                  <div className="flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                    <p>{errorMsg}</p>
+                  </div>
+                  {fallbackMailto && (
+                    <a
+                      href={fallbackMailto}
+                      className="inline-flex items-center gap-2 font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 hover:underline"
+                    >
+                      <Mail className="w-4 h-4" /> Email {companyData.headquarters.email}
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>
