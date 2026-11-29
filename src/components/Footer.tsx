@@ -8,7 +8,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { MapPin, Phone, Mail } from "lucide-react";
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, getCategoryText } = useLanguage();
 
   return (
     <footer className="relative bg-[#030812] text-white py-16 overflow-hidden">
@@ -23,18 +23,18 @@ export default function Footer() {
             <Image src="/logo.png" alt="Ferro Fine Alloys Logo" width={48} height={48} className="w-auto h-8 sm:h-10 object-contain brightness-0 invert" />
             <Image src="/CompNameWithoutLogo.png" alt="Ferro Fine Alloys Text" width={160} height={48} className="w-auto h-5 sm:h-6 object-contain brightness-0 invert" />
           </div>
-          <p className="text-gray-400 text-sm leading-relaxed mb-8">Pioneers in Powder Metallurgy and industrial metals, supplying premium quality alloys globally since 2008.</p>
+          <p className="text-gray-400 text-sm leading-relaxed mb-8">{t("footer.tagline")}</p>
           <div className="space-y-4 w-full max-w-[280px]">
             <div className="flex justify-between items-center border-b border-slate-800/60 pb-3">
-              <span className="text-gray-500 text-xs font-bold uppercase tracking-wider">GSTIN</span>
+              <span className="text-gray-500 text-xs font-bold uppercase tracking-wider">{t("footer.gstin")}</span>
               <span className="text-gray-300 text-sm font-mono">{companyData.gstin}</span>
             </div>
             <div className="flex justify-between items-center border-b border-slate-800/60 pb-3">
-              <span className="text-gray-500 text-xs font-bold uppercase tracking-wider">PAN</span>
+              <span className="text-gray-500 text-xs font-bold uppercase tracking-wider">{t("footer.pan")}</span>
               <span className="text-gray-300 text-sm font-mono">{companyData.pan}</span>
             </div>
             <div className="flex justify-between items-center pt-1">
-              <span className="text-gray-500 text-xs font-bold uppercase tracking-wider">Established</span>
+              <span className="text-gray-500 text-xs font-bold uppercase tracking-wider">{t("footer.established")}</span>
               <span className="text-gray-300 text-sm font-mono">{companyData.established}</span>
             </div>
           </div>
@@ -62,7 +62,7 @@ export default function Footer() {
                       <li key={product.id}>
                         <Link href={`/products#${product.id}`} className="text-sm text-gray-400 hover:text-blue-400 transition-colors flex items-start group">
                           <span className="text-blue-500/70 w-0 overflow-hidden group-hover:w-3 transition-all duration-200">›</span>
-                          <span className="leading-snug">{product.category}</span>
+                          <span className="leading-snug">{getCategoryText(product).label}</span>
                         </Link>
                       </li>
                     ))}
@@ -74,7 +74,7 @@ export default function Footer() {
 
         {/* Corporate Office */}
         <div className="md:col-span-6 lg:col-span-4">
-          <h4 className="text-sm font-bold uppercase tracking-widest mb-6 text-gray-300">Corporate Office</h4>
+          <h4 className="text-sm font-bold uppercase tracking-widest mb-6 text-gray-300">{t("footer.corporate_office")}</h4>
           <ul className="space-y-6">
             <li className="flex items-start group">
               <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center mr-4 flex-shrink-0 group-hover:bg-blue-500/20 transition-colors mt-0.5">
@@ -116,7 +116,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} {companyData.name}. {t("footer.all_rights")}</p>
           <span className="hidden sm:inline text-gray-700">|</span>
           <p>
-            Developed by <a href="https://crestonee.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors font-semibold tracking-wide">Crestonee</a>
+            {t("footer.developed_by")} <a href="https://crestonee.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors font-semibold tracking-wide">Crestonee</a>
           </p>
         </div>
         <div className="flex gap-8 mt-2 md:mt-0 font-mono font-semibold tracking-wider">

@@ -7,7 +7,7 @@ import productsData from "@/data/products.json";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ProductsPage() {
-  const { t } = useLanguage();
+  const { t, getCategoryText, getSpecText } = useLanguage();
 
   const divisions = [
     {
@@ -63,7 +63,7 @@ export default function ProductsPage() {
             <div key={div.id} id={div.id} className="scroll-mt-32 space-y-16">
               <div className={`pl-4 pb-2 border-b border-slate-200 dark:border-slate-800 ${div.borderAccent}`}>
                 <span className={`font-mono text-xs font-bold uppercase tracking-widest ${div.badgeClass}`}>
-                  {div.index} {"//"} Division
+                  {div.index} {"//"} {t("divisions.division_label")}
                 </span>
                 <h2 className="text-2xl md:text-3xl font-bold text-[var(--color-primary)] uppercase tracking-wide mt-1">
                   {div.title}
@@ -73,7 +73,9 @@ export default function ProductsPage() {
                 </p>
               </div>
 
-              {div.items.map((category) => (
+              {div.items.map((category) => {
+                const catText = getCategoryText(category);
+                return (
                 <section key={category.id} id={category.id} className="scroll-mt-32">
                   <div className="flex flex-col lg:flex-row gap-10 items-start">
                     
@@ -82,7 +84,7 @@ export default function ProductsPage() {
                       <div className="relative aspect-[4/3] w-full overflow-hidden border border-slate-300 dark:border-slate-800 bg-slate-900 group mb-6">
                         <Image
                           src={`/${category.id}.png`}
-                          alt={category.name}
+                          alt={catText.name}
                           fill
                           sizes="(max-width: 1024px) 100vw, 33vw"
                           className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700 group-hover:scale-105"
@@ -92,11 +94,11 @@ export default function ProductsPage() {
                           <span className={`font-mono text-xs font-bold tracking-widest uppercase mb-2 ${div.badgeClass}`}>
                             {div.title}
                           </span>
-                          <h3 className="text-2xl font-bold tracking-wider uppercase text-white drop-shadow-md">{category.name}</h3>
+                          <h3 className="text-2xl font-bold tracking-wider uppercase text-white drop-shadow-md">{catText.name}</h3>
                         </div>
                       </div>
                       <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                        {category.description}
+                        {catText.description}
                       </p>
                     </div>
                     
@@ -110,10 +112,10 @@ export default function ProductsPage() {
                         >
                           <div>
                             <h4 className="text-[15px] font-semibold text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 leading-snug mb-2 pr-4">
-                              {spec.item}
+                              {getSpecText(category.id, spec)}
                             </h4>
                             <span className="text-xs font-mono text-slate-500 dark:text-slate-500 uppercase tracking-widest group-hover:text-blue-500/70 transition-colors">
-                              View Details
+                              {t("products.view_details")}
                             </span>
                           </div>
                           <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800/50 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-600 group-hover:text-white text-slate-400 transition-colors mt-0.5 ml-1">
@@ -125,7 +127,8 @@ export default function ProductsPage() {
 
                   </div>
                 </section>
-              ))}
+                );
+              })}
             </div>
           ))}
         </div>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { Home, ShoppingCart, Info, PhoneCall, Sun, Moon, Menu, X } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage, type Language } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 
 export default function Navigation() {
@@ -57,7 +57,8 @@ export default function Navigation() {
             <div className="hidden sm:flex items-center bg-white/10 border border-white/20 rounded px-2 hover:bg-white/20 transition-colors">
               <select 
                 value={language}
-                onChange={(e) => setLanguage(e.target.value as any)}
+                onChange={(e) => setLanguage(e.target.value as Language)}
+                aria-label={t("nav.language")}
                 className="bg-transparent text-white font-mono text-sm font-semibold py-2 outline-none cursor-pointer appearance-none text-center"
               >
                 <option value="en" className="text-slate-800 font-sans">EN - English</option>
@@ -101,10 +102,11 @@ export default function Navigation() {
 
             {/* Mobile Language Toggle */}
             <div className="sm:hidden flex items-center justify-between bg-white/5 p-2 border border-white/20 font-mono text-sm font-semibold rounded mt-2">
-              <span className="text-white/70 pl-2">Language</span>
+              <span className="text-white/70 pl-2">{t("nav.language")}</span>
               <select 
                 value={language}
-                onChange={(e) => setLanguage(e.target.value as any)}
+                onChange={(e) => setLanguage(e.target.value as Language)}
+                aria-label={t("nav.language")}
                 className="bg-slate-800 text-white font-sans p-2 rounded outline-none border border-white/20"
               >
                 <option value="en">EN - English</option>

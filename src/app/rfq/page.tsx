@@ -23,7 +23,7 @@ export default function RFQPage() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
-  const { t } = useLanguage();
+  const { t, getCategoryText, getSpecText } = useLanguage();
 
   useEffect(() => {
     let saved: BasketItem[] = [];
@@ -142,7 +142,7 @@ export default function RFQPage() {
       const body = encodeURIComponent(mailBody);
       setFallbackMailto(`mailto:${companyData.headquarters.email}?subject=${subject}&body=${body}`);
       setErrorMsg(
-        `Could not submit automatically right now. You can send this inquiry directly to ${companyData.headquarters.email} using the button below.`
+        String(t("rfq.error_fallback")).replace("{email}", companyData.headquarters.email)
       );
     } finally {
       setIsSubmitting(false);
@@ -154,15 +154,15 @@ export default function RFQPage() {
       <div className="w-full bg-[var(--color-background)] min-h-screen py-24 flex items-center justify-center">
         <div className="max-w-xl mx-auto px-6 text-center">
           <CheckCircle2 className="w-20 h-20 text-green-500 mx-auto mb-6" />
-          <h1 className="text-3xl font-bold text-[var(--color-primary)] uppercase tracking-wide mb-4">RFQ Submitted</h1>
+          <h1 className="text-3xl font-bold text-[var(--color-primary)] uppercase tracking-wide mb-4">{t("rfq.success_title")}</h1>
           <p className="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-            Thank you for your inquiry. Our procurement team ({companyData.headquarters.email}) has received your Request for Quote and will respond within 24 hours.
+            {String(t("rfq.success_desc")).replace("{email}", companyData.headquarters.email)}
           </p>
           <button 
             onClick={() => { setIsSuccess(false); setBasket([EMPTY_ITEM]); }}
             className="bg-[var(--color-secondary)] hover:bg-blue-600 text-white font-bold py-3 px-8 transition-colors uppercase tracking-widest text-sm"
           >
-            Submit Another RFQ
+            {t("rfq.submit_another")}
           </button>
         </div>
       </div>
@@ -197,7 +197,7 @@ export default function RFQPage() {
                   <div key={idx} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-4 items-end bg-slate-50 dark:bg-slate-900/50 p-4 sm:p-6 border border-slate-100 dark:border-slate-800">
                     
                     <div className="sm:col-span-2 md:col-span-3">
-                      <label className="block font-mono text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Category</label>
+                      <label className="block font-mono text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">{t("rfq.category")}</label>
                       <select 
                         required
                         value={item.categoryId}
@@ -209,15 +209,15 @@ export default function RFQPage() {
                         }}
                         className="w-full border border-slate-300 dark:border-slate-700 p-3 text-sm bg-white dark:bg-[#0a182b] focus:outline-none focus:border-[var(--color-secondary)] focus:ring-1 focus:ring-[var(--color-secondary)] text-slate-700 dark:text-slate-300"
                       >
-                        <option value="">Select Category...</option>
+                        <option value="">{t("rfq.select_category")}</option>
                         <optgroup label={t("divisions.manufacturing")}>
                           {productsData.filter(c => c.division === "manufacturing").map(c => (
-                            <option key={c.id} value={c.id}>{c.name}</option>
+                            <option key={c.id} value={c.id}>{getCategoryText(c).name}</option>
                           ))}
                         </optgroup>
                         <optgroup label={t("divisions.processing_trading")}>
                           {productsData.filter(c => c.division === "processing-trading").map(c => (
-                            <option key={c.id} value={c.id}>{c.name}</option>
+                            <option key={c.id} value={c.id}>{getCategoryText(c).name}</option>
                           ))}
                         </optgroup>
                       </select>
@@ -238,7 +238,7 @@ export default function RFQPage() {
                       >
                         <option value="">{t("rfq.select_product")}</option>
                         {category?.specs.map(spec => (
-                          <option key={spec.id} value={spec.id}>{spec.item}</option>
+                          <option key={spec.id} value={spec.id}>{getSpecText(category.id, spec)}</option>
                         ))}
                       </select>
                     </div>
@@ -247,7 +247,7 @@ export default function RFQPage() {
                       <label className="block font-mono text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">{t("rfq.quantity")}</label>
                       <input 
                         type="text" 
-                        placeholder="e.g. 20 MT"
+                        placeholder={t("rfq.placeholder_qty")}
                         value={item.quantity}
                         onChange={(e) => {
                           const newBasket = [...basket];
@@ -262,7 +262,7 @@ export default function RFQPage() {
                       <label className="block font-mono text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">{t("rfq.sizing")}</label>
                       <input 
                         type="text" 
-                        placeholder="e.g. 10-50mm" 
+                        placeholder={t("rfq.placeholder_size")}
                         value={item.sizing}
                         onChange={(e) => {
                           const newBasket = [...basket];
@@ -285,7 +285,7 @@ export default function RFQPage() {
                         className={`p-3 w-full sm:w-auto transition-colors border border-transparent flex items-center justify-center gap-2 ${basket.length === 1 ? 'text-slate-300 dark:text-slate-700 cursor-not-allowed' : 'text-red-400 hover:bg-red-50 hover:text-red-600 hover:border-red-200 dark:hover:bg-red-900/20'}`}
                       >
                         <Trash2 className="w-5 h-5" />
-                        <span className="sm:hidden font-mono text-[10px] font-bold uppercase tracking-widest">Remove Item</span>
+                        <span className="sm:hidden font-mono text-[10px] font-bold uppercase tracking-widest">{t("rfq.remove_item")}</span>
                       </button>
                     </div>
                   </div>
@@ -335,7 +335,7 @@ export default function RFQPage() {
                 disabled={isSubmitting}
                 className="w-full mt-8 bg-[var(--color-secondary)] hover:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold py-4 px-6 transition-colors flex items-center justify-center gap-3 group disabled:opacity-70"
               >
-                {isSubmitting ? "Submitting..." : t("rfq.submit_rfq")} 
+                {isSubmitting ? t("rfq.submitting") : t("rfq.submit_rfq")} 
                 {!isSubmitting && <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
               </button>
               {errorMsg && (
@@ -349,7 +349,7 @@ export default function RFQPage() {
                       href={fallbackMailto}
                       className="inline-flex items-center gap-2 font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 hover:underline"
                     >
-                      <Mail className="w-4 h-4" /> Email {companyData.headquarters.email}
+                      <Mail className="w-4 h-4" /> {String(t("rfq.email_fallback_cta")).replace("{email}", companyData.headquarters.email)}
                     </a>
                   )}
                 </div>

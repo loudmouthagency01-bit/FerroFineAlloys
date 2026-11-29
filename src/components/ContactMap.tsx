@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { ComposableMap, Geographies, Geography, Marker, ZoomableGroup } from "react-simple-maps";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 
 const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
@@ -20,6 +21,7 @@ type LocationKey = "overview" | "north_america" | "europe" | "middle_east" | "as
 export default function ContactMap() {
   const [mounted, setMounted] = useState(false);
   const [activeLocation, setActiveLocation] = useState<LocationKey>("overview");
+  const { t } = useLanguage();
 
   useEffect(() => {
     setMounted(true);
@@ -63,11 +65,11 @@ export default function ContactMap() {
 
   const getRegionName = (loc: LocationKey) => {
     switch (loc) {
-      case "north_america": return "USA & North America";
-      case "europe": return "Europe";
-      case "middle_east": return "Middle East";
-      case "asia_india": return "Asia & Pan India";
-      default: return "Global Network Overview";
+      case "north_america": return t("map.usa");
+      case "europe": return t("map.europe");
+      case "middle_east": return t("map.middle_east");
+      case "asia_india": return t("map.asia_india");
+      default: return t("map.overview");
     }
   };
 
@@ -80,8 +82,8 @@ export default function ContactMap() {
 
       {/* UI Overlay - Top Left */}
       <div className="absolute top-4 left-4 md:top-6 md:left-8 z-10 pointer-events-none">
-        <h3 className="text-lg md:text-xl font-bold text-white uppercase tracking-widest mb-1 shadow-black drop-shadow-md">Global Supply Chain</h3>
-        <p className="text-[10px] md:text-xs text-blue-400 font-mono tracking-widest shadow-black drop-shadow-md">ACTIVE REGIONS</p>
+        <h3 className="text-lg md:text-xl font-bold text-white uppercase tracking-widest mb-1 shadow-black drop-shadow-md">{t("map.supply_chain")}</h3>
+        <p className="text-[10px] md:text-xs text-blue-400 font-mono tracking-widest shadow-black drop-shadow-md">{t("map.active_regions")}</p>
       </div>
 
       {/* Centered Maritime Overlay */}
@@ -96,7 +98,7 @@ export default function ContactMap() {
               <circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
           </div>
-          <p className="text-xs text-blue-200 font-mono tracking-[0.2em] uppercase mb-4 shadow-black drop-shadow-lg font-semibold">Logistics Network</p>
+          <p className="text-xs text-blue-200 font-mono tracking-[0.2em] uppercase mb-4 shadow-black drop-shadow-lg font-semibold">{t("map.logistics_network")}</p>
           
           <div className="flex items-center gap-4 text-sm font-mono text-white font-bold tracking-wider">
             <span className="text-blue-400 drop-shadow-[0_0_8px_rgba(96,165,250,0.8)]">

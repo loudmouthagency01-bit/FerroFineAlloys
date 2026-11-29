@@ -26,7 +26,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <h2 className="text-xl md:text-2xl font-bold text-[var(--color-primary)] uppercase tracking-wide">{t("contact.asia_hq")}</h2>
-                <span className="text-[10px] md:text-xs font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Domestic Hub</span>
+                <span className="text-[10px] md:text-xs font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">{t("contact.domestic_hub")}</span>
               </div>
             </div>
 
@@ -73,32 +73,32 @@ export default function ContactPage() {
                 <Globe className="w-7 h-7" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-[var(--color-primary)] uppercase tracking-wide">Global Reach</h2>
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">International Logistics</span>
+                <h2 className="text-2xl font-bold text-[var(--color-primary)] uppercase tracking-wide">{t("contact.global_reach")}</h2>
+                <span className="text-xs font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">{t("contact.international_logistics")}</span>
               </div>
             </div>
 
             <div className="space-y-6">
               <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm mb-4">
-                We supply our premium metallurgical products worldwide with strong logistics support across major international markets:
+                {t("contact.global_reach_desc")}
               </p>
               
               <ul className="space-y-4">
                 <li className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[var(--color-secondary)]"></div>
-                  <span className="text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wide text-sm">USA & North America</span>
+                  <span className="text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wide text-sm">{t("contact.regions.usa")}</span>
                 </li>
                 <li className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[var(--color-secondary)]"></div>
-                  <span className="text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wide text-sm">Europe</span>
+                  <span className="text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wide text-sm">{t("contact.regions.europe")}</span>
                 </li>
                 <li className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[var(--color-secondary)]"></div>
-                  <span className="text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wide text-sm">Middle East</span>
+                  <span className="text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wide text-sm">{t("contact.regions.middle_east")}</span>
                 </li>
                 <li className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[var(--color-secondary)]"></div>
-                  <span className="text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wide text-sm">Asia & Pan India</span>
+                  <span className="text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wide text-sm">{t("contact.regions.asia_india")}</span>
                 </li>
               </ul>
             </div>

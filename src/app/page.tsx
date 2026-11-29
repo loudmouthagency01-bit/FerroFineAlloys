@@ -5,10 +5,11 @@ import Link from "next/link";
 import productsData from "@/data/products.json";
 import { ArrowRight, ShieldCheck, Globe, Award, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { FAQ_ITEMS, buildFaqSchema } from "@/lib/seo";
+import { buildFaqSchema } from "@/lib/seo";
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { t, getCategoryText } = useLanguage();
+  const faqItems = t("home.faq_items") as { question: string; answer: string }[];
 
   const partners = [
     { name: "CMR Green Technologies Limited", logo: "/partners/cmr.png" },
@@ -146,10 +147,10 @@ export default function Home() {
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           <div className="text-left mb-12 md:mb-16">
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-wide uppercase mb-3">
-              Certifications & Compliance
+              {t("home.cert_title")}
             </h2>
             <p className="text-slate-300 text-base md:text-lg">
-              Committed to Quality and International Standards
+              {t("home.cert_subtitle")}
             </p>
           </div>
 
@@ -161,10 +162,10 @@ export default function Home() {
                 <div className="text-orange-400 mb-6">
                   <ShieldCheck className="w-10 h-10 md:w-12 md:h-12" />
                 </div>
-                <h3 className="font-heading text-lg md:text-xl font-bold text-white mb-4">Registered & Certified</h3>
+                <h3 className="font-heading text-lg md:text-xl font-bold text-white mb-4">{t("home.cert_1_title")}</h3>
                 <div className="w-12 h-[2px] bg-slate-600 mb-6"></div>
                 <p className="text-slate-300 text-sm leading-relaxed">
-                  Ferro Fine Alloys is a fully registered, certified, and trademarked entity.
+                  {t("home.cert_1_desc")}
                 </p>
               </div>
             </div>
@@ -176,10 +177,10 @@ export default function Home() {
                 <div className="text-orange-400 mb-6">
                   <Award className="w-10 h-10 md:w-12 md:h-12" />
                 </div>
-                <h3 className="font-heading text-lg md:text-xl font-bold text-white mb-4">Regulatory Approvals</h3>
+                <h3 className="font-heading text-lg md:text-xl font-bold text-white mb-4">{t("home.cert_2_title")}</h3>
                 <div className="w-12 h-[2px] bg-slate-600 mb-6"></div>
                 <p className="text-slate-300 text-sm leading-relaxed">
-                  We hold all necessary regulatory approvals and industry-standard certifications.
+                  {t("home.cert_2_desc")}
                 </p>
               </div>
             </div>
@@ -191,10 +192,10 @@ export default function Home() {
                 <div className="text-orange-400 mb-6">
                   <Globe className="w-10 h-10 md:w-12 md:h-12" />
                 </div>
-                <h3 className="font-heading text-lg md:text-xl font-bold text-white mb-4">Quality & Compliance</h3>
+                <h3 className="font-heading text-lg md:text-xl font-bold text-white mb-4">{t("home.cert_3_title")}</h3>
                 <div className="w-12 h-[2px] bg-slate-600 mb-6"></div>
                 <p className="text-slate-300 text-sm leading-relaxed">
-                  Our stringent quality control ensures every batch meets international specifications and compliance requirements.
+                  {t("home.cert_3_desc")}
                 </p>
               </div>
             </div>
@@ -238,13 +239,15 @@ export default function Home() {
                     </p>
                   </div>
                   <span className={`self-start sm:self-auto px-3 py-1 border font-mono text-[11px] font-bold uppercase tracking-widest ${group.countClass}`}>
-                    {group.items.length} Categories
+                    {group.items.length} {t("home.categories_count_suffix")}
                   </span>
                 </div>
 
                 {/* Accordion Row */}
                 <div className="flex flex-col md:flex-row w-full md:h-[340px] gap-2">
-                  {group.items.map((product) => (
+                  {group.items.map((product) => {
+                    const catText = getCategoryText(product);
+                    return (
                     <Link
                       href={`/products#${product.id}`}
                       key={product.id}
@@ -252,7 +255,7 @@ export default function Home() {
                     >
                       <Image
                         src={`/${product.id}.png`}
-                        alt={product.name}
+                        alt={catText.name}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-700 grayscale group-hover:grayscale-0"
@@ -272,7 +275,7 @@ export default function Home() {
                       {/* Title (Default State) */}
                       <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 flex flex-col items-center justify-end opacity-100 md:group-hover:opacity-0 transition-opacity duration-300">
                         <h5 className="text-white font-bold uppercase text-center text-xs md:text-sm drop-shadow-lg leading-snug max-w-full">
-                          {product.name}
+                          {catText.name}
                         </h5>
                       </div>
 
@@ -281,13 +284,14 @@ export default function Home() {
                         <span className={`inline-block px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-white mb-2 md:mb-3 border backdrop-blur-sm self-start ${group.badgeClass}`}>
                           {group.title}
                         </span>
-                        <h5 className="text-lg md:text-xl font-bold text-white uppercase tracking-wide drop-shadow-lg mb-1 md:mb-2 leading-tight">{product.name}</h5>
+                        <h5 className="text-lg md:text-xl font-bold text-white uppercase tracking-wide drop-shadow-lg mb-1 md:mb-2 leading-tight">{catText.name}</h5>
                         <p className="text-blue-100 text-xs hidden lg:block drop-shadow-md line-clamp-2">
-                          {product.description}
+                          {catText.description}
                         </p>
                       </div>
                     </Link>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ))}
@@ -379,16 +383,16 @@ export default function Home() {
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="font-heading text-sm font-bold text-[var(--color-secondary)] uppercase tracking-widest mb-4">
-              Technical & Procurement Q&amp;A
+              {t("home.faq_eyebrow")}
             </h2>
             <h3 className="font-heading text-2xl md:text-3xl font-bold text-[var(--color-primary)] uppercase tracking-wide">
-              Frequently Asked Questions
+              {t("home.faq_title")}
             </h3>
             <div className="w-16 h-1 bg-blue-500 mx-auto mt-6"></div>
           </div>
 
           <div className="space-y-4">
-            {FAQ_ITEMS.map((item) => (
+            {faqItems.map((item) => (
               <details
                 key={item.question}
                 className="group bg-white dark:bg-[#060b17] border border-slate-200 dark:border-slate-800 open:border-blue-500/60 transition-colors"
@@ -427,10 +431,10 @@ export default function Home() {
             <h3 className="font-heading text-3xl font-bold uppercase tracking-wide mb-8 drop-shadow-md">Ferro Fine Alloys</h3>
             <div className="w-24 h-1 bg-blue-500 mx-auto mb-8 shadow-sm"></div>
             <p className="text-slate-300 text-lg leading-relaxed mb-6 drop-shadow-sm">
-              Established in 2008, Ferro Fine Alloys is a pioneer in Powder Metallurgy and all types of metals. We specialize in atomized metal powders, ferro alloys, inoculants, carbons, and more.
+              {t("home.summary_p1")}
             </p>
             <p className="text-slate-400 text-md leading-relaxed drop-shadow-sm">
-              With a robust global reach, we supply to the USA, Europe, Middle East, and Asia, including Pan India, ensuring world-class quality and reliable delivery for all industrial and metallurgical needs.
+              {t("home.summary_p2")}
             </p>
           </div>
         </section>
