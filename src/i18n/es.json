@@ -1,14 +1,15 @@
 {
   "nav": {
-    "catalog": "Catálogo",
+    "home": "Inicio",
+    "catalog": "Productos",
     "rfq_basket": "Cesta de Cotización",
     "contact": "Contacto",
     "language": "Idioma"
   },
   "home": {
-    "unrivaled_quality": "Calidad inigualable en",
+    "unrivaled_quality": "Pioneros en",
     "metals": "Pulvimetalurgia y Metales",
-    "explore_catalog": "Explorar Catálogo",
+    "explore_catalog": "Explorar Productos",
     "global_logistics": "Logística Global",
     "corporate_overview": "Visión Corporativa",
     "core_pillars": "Pilares Centrales e Infraestructura",
@@ -69,7 +70,7 @@
     "placeholder_size": "ej. 10-50mm"
   },
   "products": {
-    "title": "Catálogo de Materiales Industriales",
+    "title": "Productos Industriales",
     "subtitle": "Explore nuestra amplia gama de polvos metálicos atomizados, ferroaleaciones y productos metalúrgicos.",
     "specifications": "Especificaciones"
   },

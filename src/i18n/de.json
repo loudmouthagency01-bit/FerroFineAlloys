@@ -1,14 +1,15 @@
 {
   "nav": {
-    "catalog": "Katalog",
+    "home": "Startseite",
+    "catalog": "Produkte",
     "rfq_basket": "Angebotskorb",
     "contact": "Kontakt",
     "language": "Sprache"
   },
   "home": {
-    "unrivaled_quality": "Konkurrenzlose Qualität in",
+    "unrivaled_quality": "Pioniere für",
     "metals": "Pulvermetallurgie & Metalle",
-    "explore_catalog": "Katalog Erkunden",
+    "explore_catalog": "Produkte Erkunden",
     "global_logistics": "Globale Logistik",
     "corporate_overview": "Unternehmensübersicht",
     "core_pillars": "Kernpfeiler & Infrastruktur",
@@ -69,7 +70,7 @@
     "placeholder_size": "z.B. 10-50mm"
   },
   "products": {
-    "title": "Katalog für Industriematerialien",
+    "title": "Industrieprodukte",
     "subtitle": "Entdecken Sie unser umfassendes Sortiment an verdüsten Metallpulvern, Ferrolegierungen und metallurgischen Produkten.",
     "specifications": "Spezifikationen"
   },

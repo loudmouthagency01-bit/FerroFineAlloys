@@ -1,14 +1,15 @@
 {
   "nav": {
-    "catalog": "كتالوج",
+    "home": "الرئيسية",
+    "catalog": "المنتجات",
     "rfq_basket": "سلة طلب عروض الأسعار",
     "contact": "اتصل بنا",
     "language": "اللغة"
   },
   "home": {
-    "unrivaled_quality": "جودة لا تضاهى في",
+    "unrivaled_quality": "رواد في",
     "metals": "تعدين المساحيق والمعادن",
-    "explore_catalog": "استكشف الكتالوج",
+    "explore_catalog": "استكشف المنتجات",
     "global_logistics": "لوجستيات عالمية",
     "corporate_overview": "نظرة عامة على الشركة",
     "core_pillars": "الركائز الأساسية والبنية التحتية",
@@ -69,7 +70,7 @@
     "placeholder_size": "مثال 10-50mm"
   },
   "products": {
-    "title": "كتالوج المواد الصناعية",
+    "title": "المنتجات الصناعية",
     "subtitle": "استكشف مجموعتنا الشاملة من مساحيق المعادن المجزأة، والسبائك الحديدية، والمنتجات المعدنية.",
     "specifications": "المواصفات"
   },

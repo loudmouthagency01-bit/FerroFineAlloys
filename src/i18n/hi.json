@@ -1,14 +1,15 @@
 {
   "nav": {
-    "catalog": "कैटलॉग",
+    "home": "होम",
+    "catalog": "उत्पाद",
     "rfq_basket": "कोटेशन बास्केट",
     "contact": "संपर्क करें",
     "language": "भाषा"
   },
   "home": {
-    "unrivaled_quality": "अतुलनीय गुणवत्ता",
+    "unrivaled_quality": "अग्रणी:",
     "metals": "पाउडर धातुकर्म और धातुएँ",
-    "explore_catalog": "कैटलॉग देखें",
+    "explore_catalog": "उत्पाद देखें",
     "global_logistics": "वैश्विक रसद",
     "corporate_overview": "कंपनी का अवलोकन",
     "core_pillars": "मुख्य आधार और बुनियादी ढांचा",
@@ -69,7 +70,7 @@
     "placeholder_size": "उदा. 10-50mm"
   },
   "products": {
-    "title": "औद्योगिक सामग्री कैटलॉग",
+    "title": "औद्योगिक उत्पाद",
     "subtitle": "एटमाइज्ड मेटल पाउडर, फेरो अलॉयज और धातुकर्म उत्पादों की हमारी विस्तृत श्रृंखला का अन्वेषण करें।",
     "specifications": "विशेष विवरण"
   },

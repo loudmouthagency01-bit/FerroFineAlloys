@@ -1,14 +1,15 @@
 {
   "nav": {
-    "catalog": "Catalog",
+    "home": "Home",
+    "catalog": "Products",
     "rfq_basket": "RFQ Basket",
     "contact": "Contact",
     "language": "Language"
   },
   "home": {
-    "unrivaled_quality": "Unrivaled Quality in",
+    "unrivaled_quality": "Pioneers in",
     "metals": "Powder Metallurgy & Metals",
-    "explore_catalog": "Explore Catalog",
+    "explore_catalog": "Explore Products",
     "global_logistics": "Global Logistics",
     "corporate_overview": "Corporate Overview",
     "core_pillars": "Core Pillars & Infrastructure",
@@ -69,7 +70,7 @@
     "placeholder_size": "e.g. 10-50mm"
   },
   "products": {
-    "title": "Industrial Materials Catalog",
+    "title": "Industrial Products",
     "subtitle": "Explore our comprehensive range of atomized metal powders, ferro alloys, and metallurgical products.",
     "specifications": "Specifications"
   },

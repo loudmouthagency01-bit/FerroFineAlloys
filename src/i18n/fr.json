@@ -1,14 +1,15 @@
 {
   "nav": {
-    "catalog": "Catalogue",
+    "home": "Accueil",
+    "catalog": "Produits",
     "rfq_basket": "Panier de Devis",
     "contact": "Contact",
     "language": "Langue"
   },
   "home": {
-    "unrivaled_quality": "Qualité inégalée en",
+    "unrivaled_quality": "Pionniers en",
     "metals": "Métallurgie des Poudres et Métaux",
-    "explore_catalog": "Explorer le Catalogue",
+    "explore_catalog": "Explorer les Produits",
     "global_logistics": "Logistique Mondiale",
     "corporate_overview": "Aperçu de l'Entreprise",
     "core_pillars": "Piliers Fondamentaux et Infrastructure",
@@ -69,7 +70,7 @@
     "placeholder_size": "ex. 10-50mm"
   },
   "products": {
-    "title": "Catalogue de Matériaux Industriels",
+    "title": "Produits Industriels",
     "subtitle": "Explorez notre gamme complète de poudres métalliques atomisées, de ferroalliages et de produits métallurgiques.",
     "specifications": "Spécifications"
   },

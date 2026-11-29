@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { ShoppingCart, Info, PhoneCall, Sun, Moon, Menu, X } from "lucide-react";
+import { Home, ShoppingCart, Info, PhoneCall, Sun, Moon, Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 
@@ -28,6 +28,9 @@ export default function Navigation() {
 
           {/* Desktop Links */}
           <div className="hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide">
+            <Link href="/" className="hover:text-blue-300 transition-colors flex items-center gap-2">
+              <Home className="w-4 h-4 text-blue-300" /> {t("nav.home")}
+            </Link>
             <Link href="/products" className="hover:text-blue-300 transition-colors flex items-center gap-2">
               <Info className="w-4 h-4 text-blue-300" /> {t("nav.catalog")}
             </Link>
@@ -83,6 +86,9 @@ export default function Navigation() {
           }`}
         >
           <div className="flex flex-col gap-4 border-t border-white/20 pt-4">
+            <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-blue-300 font-medium flex items-center gap-3">
+              <Home className="w-5 h-5 text-blue-300" /> {t("nav.home")}
+            </Link>
             <Link href="/products" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-blue-300 font-medium flex items-center gap-3">
               <Info className="w-5 h-5 text-blue-300" /> {t("nav.catalog")}
             </Link>

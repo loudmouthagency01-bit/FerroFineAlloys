@@ -51,7 +51,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           <Link href="/products" className="inline-flex items-center text-sm font-mono tracking-widest uppercase text-blue-400 hover:text-blue-300 transition-colors mb-8 group">
             <ArrowLeft className="w-4 h-4 mr-2 transform group-hover:-translate-x-1 transition-transform" />
-            Back to Catalog
+            Back to Products
           </Link>
           
           <div className="flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-slate-400 mb-4">
