@@ -1,8 +1,48 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, ArrowLeft, Package, Truck, ShieldCheck, Factory } from "lucide-react";
+import { ChevronRight, ArrowLeft, Package, Truck, ShieldCheck } from "lucide-react";
 import productsData from "@/data/products.json";
+import { buildProductSchemas } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ categoryId: string; productId: string }>;
+}): Promise<Metadata> {
+  const { categoryId, productId } = await params;
+  const category = productsData.find((c) => c.id === categoryId);
+  const product = category?.specs.find((s) => s.id === productId);
+
+  if (!category || !product) {
+    return { title: "Product Not Found" };
+  }
+
+  const division =
+    category.division === "manufacturing" ? "Manufacturer" : "Processor & Global Supplier";
+  const url = `/products/${category.id}/${product.id}`;
+
+  return {
+    title: `${product.item} | ${category.name}`,
+    description: `${product.item} (${category.name}) — ${division} in India supplying Pan India, Asia, Middle East, Europe, and USA. Custom sizing, 1 MT jumbo bags / 250 kg drums, FOB & CIF shipping with batch test certificates.`,
+    keywords: [
+      product.item,
+      category.name,
+      "Ferro Fine Alloys",
+      division,
+      "powder metallurgy",
+      "FOB CIF metal exporter India",
+    ],
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${product.item} | Ferro Fine Alloys`,
+      description: `${category.description} Available in standard and custom particle sizes for global FOB/CIF delivery.`,
+      url,
+      images: [{ url: `/${category.id}.png`, alt: product.item }],
+    },
+  };
+}
 
 export async function generateStaticParams() {
   const paths: any[] = [];
@@ -26,8 +66,18 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   const product = category.specs.find((s) => s.id === productId);
   if (!product) return notFound();
 
+  const { productSchema, breadcrumbSchema } = buildProductSchemas(category, product);
+
   return (
     <div className="w-full bg-[var(--color-background)] min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       
       {/* Hero Section */}
       <div className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-[#030812]">
@@ -54,8 +104,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             Back to Products
           </Link>
           
-          <div className="flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-slate-400 mb-4">
-            <span>Products</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono tracking-widest uppercase text-slate-400 mb-4">
+            <Link href="/products" className="hover:text-blue-400 transition-colors">Products</Link>
+            <ChevronRight className="w-3 h-3" />
+            <Link href={`/products#${category.division}`} className="hover:text-blue-400 transition-colors">
+              {category.division === "manufacturing" ? "Manufacturing" : "Processing & Trading"}
+            </Link>
             <ChevronRight className="w-3 h-3" />
             <Link href={`/products#${category.id}`} className="hover:text-blue-400 transition-colors">{category.name}</Link>
           </div>

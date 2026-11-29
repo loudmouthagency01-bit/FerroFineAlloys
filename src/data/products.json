@@ -1,6 +1,7 @@
 [
   {
     "id": "atomized-metal-powders",
+    "division": "manufacturing",
     "name": "Atomized Metal Powders",
     "category": "Atomized Metal Powders",
     "description": "Premium atomized metal powders including iron, stainless steel, and various non-ferrous alloys.",
@@ -26,7 +27,7 @@
         "id": "atomized-copper-powder"
       },
       {
-        "item": "Atomized Nickle powder",
+        "item": "Atomized Nickel powder",
         "id": "atomized-nickle-powder"
       },
       {
@@ -38,7 +39,7 @@
         "id": "atomized-trib-alloy-powder"
       },
       {
-        "item": "Atomized Tungstun powder",
+        "item": "Atomized Tungsten powder",
         "id": "atomized-tungstun-powder"
       },
       {
@@ -53,6 +54,7 @@
   },
   {
     "id": "ferro-alloys",
+    "division": "manufacturing",
     "name": "Ferro Alloys",
     "category": "Ferro Alloys",
     "description": "Comprehensive range of ferro alloys for steel manufacturing and metallurgical applications.",
@@ -78,7 +80,7 @@
         "id": "ferro-molybdenum"
       },
       {
-        "item": "Ferro Vanedumi",
+        "item": "Ferro Vanadium",
         "id": "ferro-vanedumi"
       },
       {
@@ -90,11 +92,11 @@
         "id": "ferro-niobium"
       },
       {
-        "item": "Ferro Nickle",
+        "item": "Ferro Nickel",
         "id": "ferro-nickle"
       },
       {
-        "item": "Ferro Tungstun",
+        "item": "Ferro Tungsten",
         "id": "ferro-tungstun"
       },
       {
@@ -102,7 +104,7 @@
         "id": "ferro-boron"
       },
       {
-        "item": "Ferro Phosphors",
+        "item": "Ferro Phosphorus",
         "id": "ferro-phosphors"
       },
       {
@@ -113,6 +115,7 @@
   },
   {
     "id": "inoculants-related-materials",
+    "division": "manufacturing",
     "name": "Inoculants & Related Materials",
     "category": "Inoculants & Related Materials",
     "description": "High-quality inoculants and related materials with various size availability (0/1 mm, 0.2/0.7 mm, 1/3 mm, 2/6 mm).",
@@ -122,7 +125,7 @@
         "id": "calcium-base"
       },
       {
-        "item": "Barrium base",
+        "item": "Barium base",
         "id": "barrium-base"
       },
       {
@@ -134,7 +137,7 @@
         "id": "ferro-silicon-based"
       },
       {
-        "item": "Alluminium",
+        "item": "Aluminium",
         "id": "alluminium"
       },
       {
@@ -142,7 +145,7 @@
         "id": "cerium"
       },
       {
-        "item": "Silico Managnesium",
+        "item": "Silico Magnesium",
         "id": "silico-managnesium"
       },
       {
@@ -164,7 +167,69 @@
     ]
   },
   {
+    "id": "milled-metal-powders",
+    "division": "manufacturing",
+    "name": "Milled Metal Powders",
+    "category": "Milled Metal Powders",
+    "description": "Finely milled metal powders for specialized applications.",
+    "specs": [
+      {
+        "item": "Ferro Manganese LC, HC, MC",
+        "id": "fero-manganese-lc-hc-mc"
+      },
+      {
+        "item": "Ferro Silicon 15%, 45%, 50%, 70%",
+        "id": "fero-silicon-15-45-50-70"
+      },
+      {
+        "item": "Ferro Chrome LC/HC",
+        "id": "fero-chrome-lc-hc"
+      },
+      {
+        "item": "Ferro Molybdenum",
+        "id": "fero-molybdenum"
+      },
+      {
+        "item": "Ferro Boron",
+        "id": "fero-boron"
+      },
+      {
+        "item": "Ferro Zirconium",
+        "id": "fero-zirconium"
+      },
+      {
+        "item": "Silico Manganese",
+        "id": "silico-manganese"
+      },
+      {
+        "item": "Ferro Niobium",
+        "id": "fero-niobium"
+      },
+      {
+        "item": "Ferro Titanium - 15%, 30%, 35%, 70%",
+        "id": "fero-titanium-15-30-35-70"
+      },
+      {
+        "item": "Ferro Silico Zirconium",
+        "id": "fero-silico-zirconium"
+      },
+      {
+        "item": "Nickel Powder",
+        "id": "nickel-powder"
+      },
+      {
+        "item": "Chromium Metal Powder",
+        "id": "chromium-metal-powder"
+      },
+      {
+        "item": "Manganese Metal Powder",
+        "id": "manganese-metal-powder"
+      }
+    ]
+  },
+  {
     "id": "carbons",
+    "division": "processing-trading",
     "name": "Carbons",
     "category": "Carbons",
     "description": "Essential carbon products for metallurgical processes.",
@@ -189,6 +254,7 @@
   },
   {
     "id": "scraps",
+    "division": "processing-trading",
     "name": "Scraps",
     "category": "Scraps",
     "description": "Various grades of metal scraps for recycling and industrial use.",
@@ -210,7 +276,7 @@
         "id": "gun-metal-scrap"
       },
       {
-        "item": "Alluminium scrap",
+        "item": "Aluminium scrap",
         "id": "alluminium-scrap"
       },
       {
@@ -237,36 +303,37 @@
   },
   {
     "id": "ingots",
+    "division": "processing-trading",
     "name": "Ingots (Cubes, Slabs)",
     "category": "Ingots",
     "description": "Primary and secondary metal ingots in cubes and slabs.",
     "specs": [
       {
-        "item": "All type of secondary alluminium",
+        "item": "All types of secondary aluminium",
         "id": "all-type-of-secondary-alluminium"
       },
       {
-        "item": "All type primary alluminium",
+        "item": "All types of primary aluminium",
         "id": "all-type-primary-alluminium"
       },
       {
-        "item": "Complex prealloyed alluminium",
+        "item": "Complex prealloyed aluminium",
         "id": "complex-prealloyed-alluminium"
       },
       {
-        "item": "Magnesium alluminium",
+        "item": "Magnesium aluminium",
         "id": "magnesium-alluminium"
       },
       {
-        "item": "Strontium alluminium",
+        "item": "Strontium aluminium",
         "id": "strontium-alluminium"
       },
       {
-        "item": "Manganese alluminium",
+        "item": "Manganese aluminium",
         "id": "manganese-alluminium"
       },
       {
-        "item": "Titanium alluminium",
+        "item": "Titanium aluminium",
         "id": "titanium-alluminium"
       },
       {
@@ -288,67 +355,8 @@
     ]
   },
   {
-    "id": "milled-metal-powders",
-    "name": "Milled Metal Powders",
-    "category": "Milled Metal Powders",
-    "description": "Finely milled metal powders for specialized applications.",
-    "specs": [
-      {
-        "item": "Fero Manganese LC, HC, MC",
-        "id": "fero-manganese-lc-hc-mc"
-      },
-      {
-        "item": "Fero Silicon 15%, 45%, 50%, 70%",
-        "id": "fero-silicon-15-45-50-70"
-      },
-      {
-        "item": "Fero Chrome LC/HC",
-        "id": "fero-chrome-lc-hc"
-      },
-      {
-        "item": "Fero Molybdenum",
-        "id": "fero-molybdenum"
-      },
-      {
-        "item": "Fero Boron",
-        "id": "fero-boron"
-      },
-      {
-        "item": "Fero zirconium",
-        "id": "fero-zirconium"
-      },
-      {
-        "item": "Silico Manganese",
-        "id": "silico-manganese"
-      },
-      {
-        "item": "Fero Niobium",
-        "id": "fero-niobium"
-      },
-      {
-        "item": "Fero Titanium - 15%, 30%, 35%, 70%",
-        "id": "fero-titanium-15-30-35-70"
-      },
-      {
-        "item": "Fero Silico Zirconium",
-        "id": "fero-silico-zirconium"
-      },
-      {
-        "item": "Nickel Powder",
-        "id": "nickel-powder"
-      },
-      {
-        "item": "Chromium Metal Powder",
-        "id": "chromium-metal-powder"
-      },
-      {
-        "item": "Manganese Metal Powder",
-        "id": "manganese-metal-powder"
-      }
-    ]
-  },
-  {
     "id": "minerals",
+    "division": "processing-trading",
     "name": "Minerals (Lumps / Powders)",
     "category": "Minerals",
     "description": "Industrial minerals available in both lump and powder forms.",
@@ -358,7 +366,7 @@
         "id": "ilmenite"
       },
       {
-        "item": "Silmenite",
+        "item": "Sillimanite",
         "id": "silmenite"
       },
       {
@@ -385,6 +393,7 @@
   },
   {
     "id": "dross-ash-residue",
+    "division": "processing-trading",
     "name": "Dross / Ash / Residue Metals",
     "category": "Dross / Ash / Residue Metals",
     "description": "Industrial metal residues, dross, and ash for reclamation and processing.",

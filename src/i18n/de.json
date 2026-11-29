@@ -22,8 +22,8 @@
     "premium_materials": "Premium-Materialien",
     "product_portfolio": "Produktportfolio",
     "hover_explore": "Fahren Sie mit der Maus darüber, um unser umfangreiches Sortiment an Industriemetallen, Pulvern und Kohlenstoffprodukten zu erkunden.",
-    "trusted_worldwide": "Weltweit geschätzt",
-    "global_partners": "Globale Industriepartner",
+    "trusted_worldwide": "Weltweit Geschätzt — Käuferreferenzen",
+    "global_partners": "Globale Industriepartner für Recycling, Verarbeitung & Fertigung",
     "company_mission": "Produkte von unübertroffener Qualität zu liefern und ein Partner für den Fortschritt unserer geschätzten Kundschaft zu sein.",
     "company_vision": "Ein führendes Handelsunternehmen für Nichteisenmetalle zu werden, das durch ein hervorragendes Preis-Leistungs-Verhältnis Kundenzufriedenheit bietet.",
     "company_overview": "Ferro Fine Alloys, gegründet 2008, ist ein Pionier der Pulvermetallurgie und aller Arten von Metallen. Wir beliefern die USA, Europa, den Nahen Osten und Asien, einschließlich ganz Indien.",
@@ -68,6 +68,12 @@
     "other_specify": "Sonstiges (in Notizen angeben)",
     "placeholder_qty": "z.B. 20",
     "placeholder_size": "z.B. 10-50mm"
+  },
+  "divisions": {
+    "manufacturing": "Fertigung",
+    "manufacturing_subtitle": "Eigengefertigte Metallpulver, Ferrolegierungen & Impfmittel",
+    "processing_trading": "Verarbeitung & Handel",
+    "processing_trading_subtitle": "Industriekohlenstoffe, Barren, Mineralien, Schrott & Rückstände"
   },
   "products": {
     "title": "Industrieprodukte",

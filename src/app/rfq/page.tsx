@@ -116,9 +116,16 @@ export default function RFQPage() {
                         className="w-full border border-slate-300 dark:border-slate-700 p-3 text-sm bg-white dark:bg-[#0a182b] focus:outline-none focus:border-[var(--color-secondary)] focus:ring-1 focus:ring-[var(--color-secondary)] text-slate-700 dark:text-slate-300"
                       >
                         <option value="">Select Category...</option>
-                        {productsData.map(c => (
-                          <option key={c.id} value={c.id}>{c.name}</option>
-                        ))}
+                        <optgroup label={t("divisions.manufacturing")}>
+                          {productsData.filter(c => c.division === "manufacturing").map(c => (
+                            <option key={c.id} value={c.id}>{c.name}</option>
+                          ))}
+                        </optgroup>
+                        <optgroup label={t("divisions.processing_trading")}>
+                          {productsData.filter(c => c.division === "processing-trading").map(c => (
+                            <option key={c.id} value={c.id}>{c.name}</option>
+                          ))}
+                        </optgroup>
                       </select>
                     </div>
 

@@ -22,8 +22,8 @@
     "premium_materials": "Premium Materials",
     "product_portfolio": "Product Portfolio",
     "hover_explore": "Hover to explore our extensive range of industrial metals, powders, and carbon products.",
-    "trusted_worldwide": "Trusted Worldwide",
-    "global_partners": "Global Industrial Partners",
+    "trusted_worldwide": "Trusted Worldwide — Buyer References",
+    "global_partners": "Global Industrial Recycling, Processing & Manufacturing Partners",
     "company_mission": "To supply products of unrivaled quality and be a partner in progress of respected clientele.",
     "company_vision": "To become a chief non-ferrous trading company that provides customer satisfaction through value for money.",
     "company_overview": "Ferro Fine Alloys, established in 2008, is a pioneer in Powder Metallurgy and all types of metals. We supply to the USA, Europe, Middle East, and Asia, including Pan India.",
@@ -68,6 +68,12 @@
     "other_specify": "Other (Specify in notes)",
     "placeholder_qty": "e.g. 20",
     "placeholder_size": "e.g. 10-50mm"
+  },
+  "divisions": {
+    "manufacturing": "Manufacturing",
+    "manufacturing_subtitle": "In-House Engineered Powders, Ferro Alloys & Inoculants",
+    "processing_trading": "Processing & Trading",
+    "processing_trading_subtitle": "Industrial Carbons, Ingots, Minerals, Scraps & Residues"
   },
   "products": {
     "title": "Industrial Products",

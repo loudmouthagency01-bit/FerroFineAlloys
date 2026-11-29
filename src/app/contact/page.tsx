@@ -41,16 +41,23 @@ export default function ContactPage() {
               </div>
               <div className="flex items-start gap-4 md:gap-5">
                 <Phone className="w-5 h-5 md:w-6 md:h-6 text-gray-400 mt-1 flex-shrink-0" />
-                <div>
+                <div className="flex flex-col space-y-1">
                   <h4 className="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-widest mb-1 md:mb-2">{t("contact.phone")}</h4>
-                  <p className="text-[var(--color-secondary)] font-mono font-bold text-base md:text-lg">{companyData.headquarters.phone}</p>
+                  <a href={`tel:${companyData.headquarters.phone.replace(/\s+/g, "")}`} className="text-[var(--color-secondary)] font-mono font-bold text-base md:text-lg hover:underline">
+                    {companyData.headquarters.phone}
+                  </a>
+                  <a href={`tel:${companyData.headquarters.secondaryPhone.replace(/\s+/g, "")}`} className="text-[var(--color-secondary)] font-mono font-bold text-base md:text-lg hover:underline">
+                    {companyData.headquarters.secondaryPhone}
+                  </a>
                 </div>
               </div>
               <div className="flex items-start gap-4 md:gap-5">
                 <Mail className="w-5 h-5 md:w-6 md:h-6 text-gray-400 mt-1 flex-shrink-0" />
-                <div>
+                <div className="flex flex-col space-y-1">
                   <h4 className="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-widest mb-1 md:mb-2">{t("contact.email")}</h4>
-                  <p className="text-[var(--color-secondary)] font-mono font-bold text-sm md:text-base break-all">{companyData.headquarters.email}</p>
+                  <a href={`mailto:${companyData.headquarters.email}`} className="text-[var(--color-secondary)] font-mono font-bold text-sm md:text-base break-all hover:underline">
+                    {companyData.headquarters.email}
+                  </a>
                 </div>
               </div>
             </div>

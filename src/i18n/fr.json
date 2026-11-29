@@ -22,8 +22,8 @@
     "premium_materials": "Matériaux Premium",
     "product_portfolio": "Portefeuille de Produits",
     "hover_explore": "Survolez pour explorer notre vaste gamme de métaux industriels, poudres et produits carbonés.",
-    "trusted_worldwide": "Faisant confiance dans le monde entier",
-    "global_partners": "Partenaires Industriels Mondiaux",
+    "trusted_worldwide": "Fiable dans le Monde Entier — Références Acheteurs",
+    "global_partners": "Partenaires Industriels Mondiaux du Recyclage, de la Transformation et de la Fabrication",
     "company_mission": "Fournir des produits d'une qualité inégalée et être un partenaire dans le progrès de notre clientèle respectée.",
     "company_vision": "Devenir une entreprise leader dans le commerce des métaux non ferreux offrant la satisfaction du client grâce à un excellent rapport qualité-prix.",
     "company_overview": "Ferro Fine Alloys, créée en 2008, est pionnière dans la métallurgie des poudres et tous les types de métaux. Nous fournissons les États-Unis, l'Europe, le Moyen-Orient et l'Asie, y compris toute l'Inde.",
@@ -68,6 +68,12 @@
     "other_specify": "Autre (Préciser dans les notes)",
     "placeholder_qty": "ex. 20",
     "placeholder_size": "ex. 10-50mm"
+  },
+  "divisions": {
+    "manufacturing": "Fabrication",
+    "manufacturing_subtitle": "Poudres Métalliques, Ferroalliages et Inoculants Fabriqués en Interne",
+    "processing_trading": "Transformation et Négoce",
+    "processing_trading_subtitle": "Carbones Industriels, Lingots, Minéraux, Mitrailles et Résidus"
   },
   "products": {
     "title": "Produits Industriels",

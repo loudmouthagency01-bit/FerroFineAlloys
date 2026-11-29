@@ -22,8 +22,8 @@
     "premium_materials": "Materiales Premium",
     "product_portfolio": "Portafolio de Productos",
     "hover_explore": "Pase el cursor para explorar nuestra amplia gama de metales industriales, polvos y productos de carbono.",
-    "trusted_worldwide": "De confianza en todo el mundo",
-    "global_partners": "Socios Industriales Globales",
+    "trusted_worldwide": "De Confianza Mundial — Referencias de Compradores",
+    "global_partners": "Socios Industriales Globales de Reciclaje, Procesamiento y Fabricación",
     "company_mission": "Suministrar productos de calidad inigualable y ser un socio en el progreso de nuestra respetada clientela.",
     "company_vision": "Convertirnos en una empresa líder en comercio de metales no ferrosos que brinde satisfacción al cliente a través de una excelente relación calidad-precio.",
     "company_overview": "Ferro Fine Alloys, establecida en 2008, es pionera en pulvimetalurgia y todo tipo de metales. Suministramos a EE. UU., Europa, Medio Oriente y Asia, incluida toda la India.",
@@ -68,6 +68,12 @@
     "other_specify": "Otro (Especificar en notas)",
     "placeholder_qty": "ej. 20",
     "placeholder_size": "ej. 10-50mm"
+  },
+  "divisions": {
+    "manufacturing": "Fabricación",
+    "manufacturing_subtitle": "Polvos Metálicos, Ferroaleaciones e Inoculantes de Producción Propia",
+    "processing_trading": "Procesamiento y Comercio",
+    "processing_trading_subtitle": "Carbones Industriales, Lingotes, Minerales, Chatarra y Residuos"
   },
   "products": {
     "title": "Productos Industriales",

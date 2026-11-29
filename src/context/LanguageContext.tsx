@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import en from "@/i18n/en.json";
 import hi from "@/i18n/hi.json";
 import ar from "@/i18n/ar.json";
@@ -29,6 +29,11 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>("en");
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  }, [language]);
 
   // Simple key resolver e.g. "home.explore_catalog" -> dictionaries[lang]["home"]["explore_catalog"]
   const t = (keyString: string) => {
