@@ -67,11 +67,21 @@ export default function RFQPage() {
   }, [basket, hasLoadedBasket]);
 
   const serializeBasket = () => {
-    return basket.map((item, index) => {
-      const cat = productsData.find(c => c.id === item.categoryId)?.name || "Unknown Category";
-      const prod = productsData.find(c => c.id === item.categoryId)?.specs.find(s => s.id === item.productId)?.item || "Unknown Product";
-      return `[Item ${index + 1}] Category: ${cat} | Product: ${prod} | Qty: ${item.quantity || "N/A"} | Sizing: ${item.sizing || "N/A"}`;
-    }).join("\n");
+    const itemsText = basket
+      .map((item, index) => {
+        const cat = productsData.find(c => c.id === item.categoryId)?.name || "Not specified";
+        const prod = productsData.find(c => c.id === item.categoryId)?.specs.find(s => s.id === item.productId)?.item || "Not specified";
+        return [
+          `[Item ${index + 1}]`,
+          `  Category : ${cat}`,
+          `  Product  : ${prod}`,
+          `  Quantity : ${item.quantity || "Not specified"}`,
+          `  Sizing   : ${item.sizing || "Not specified"}`,
+        ].join("\n");
+      })
+      .join("\n\n");
+
+    return `Total Items: ${basket.length}\n\n${itemsText}`;
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -82,7 +92,13 @@ export default function RFQPage() {
 
     const formData = new FormData(e.currentTarget);
     const serialized = serializeBasket();
+    const companyName = String(formData.get("company_name") || "Buyer").trim();
+    const destination = String(formData.get("destination") || "").trim();
+    const itemLabel = basket.length === 1 ? "1 Item" : `${basket.length} Items`;
+    const subjectLine = `New RFQ Inquiry — ${companyName} (${itemLabel}${destination ? ` | ${destination}` : ""})`;
+
     formData.set("form-name", "rfq-form");
+    formData.set("subject", subjectLine);
     formData.set("basket_details", serialized);
 
     const encoded = new URLSearchParams();
@@ -162,6 +178,7 @@ export default function RFQPage() {
         className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-12"
       >
         <input type="hidden" name="form-name" value="rfq-form" />
+        <input type="hidden" name="subject" value="New RFQ Inquiry from Ferro Fine Alloys" />
         <input type="hidden" name="bot-field" value="" />
         
         {/* Left Column: Basket Configuration */}
