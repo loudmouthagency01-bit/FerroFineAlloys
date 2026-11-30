@@ -20,8 +20,6 @@ export default function Home() {
     { name: "NMDC Diamond Mining Project", logo: "/partners/nmdc.jpg" },
     { name: "Metalloys Recycling Limited", logo: "/partners/metalloys.png" },
     { name: "Daiki Aluminium (Japan · India · Thailand · Malaysia)", logo: "/partners/daiki.svg" },
-    { name: "Konstantinidis Bros S.A.", logo: "/partners/konstantinidis.png" },
-    { name: "Stena Recycling", logo: "/partners/stena.svg" },
     { name: "Audubon Metals", logo: "/partners/audubon.png" },
     { name: "Radius Recycling", logo: "/partners/radius.svg" },
   ];
@@ -314,14 +312,14 @@ export default function Home() {
         </div>
 
         {/* Content */}
-        <section className="relative z-10 py-16">
-          <div className="max-w-7xl mx-auto px-6 flex flex-wrap justify-center items-center gap-x-12 gap-y-8">
+        <section className="relative z-10 py-14 md:py-16">
+          <div className="max-w-md sm:max-w-2xl lg:max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-center items-center gap-y-4 gap-x-8 lg:gap-x-12 lg:gap-y-8">
             {t("home.company_features").map((feature: string, idx: number) => (
-              <div key={idx} className="flex items-center gap-4 group cursor-default transition-transform duration-300 hover:scale-105">
-                <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-blue-900/50 border border-blue-500/30 group-hover:border-orange-500/50 group-hover:bg-orange-500/10 transition-colors duration-500">
+              <div key={idx} className="flex items-center gap-4 group cursor-default transition-transform duration-300 lg:hover:scale-105 bg-blue-950/30 sm:bg-transparent border border-blue-500/15 sm:border-transparent px-4 py-3 sm:p-0">
+                <div className="relative flex items-center justify-center w-8 h-8 flex-shrink-0 rounded-full bg-blue-900/50 border border-blue-500/30 group-hover:border-orange-500/50 group-hover:bg-orange-500/10 transition-colors duration-500">
                   <span className="w-2 h-2 rounded-full bg-blue-400 group-hover:bg-orange-400 shadow-[0_0_10px_rgba(96,165,250,0.8)] group-hover:shadow-[0_0_10px_rgba(251,146,60,0.8)] transition-all duration-500"></span>
                 </div>
-                <span className="font-heading text-lg md:text-xl font-bold text-white tracking-widest uppercase drop-shadow-md group-hover:text-orange-400 transition-colors duration-500">
+                <span className="font-heading text-sm sm:text-base lg:text-xl font-bold text-white tracking-wider sm:tracking-widest uppercase drop-shadow-md leading-snug group-hover:text-orange-400 transition-colors duration-500">
                   {feature}
                 </span>
               </div>
